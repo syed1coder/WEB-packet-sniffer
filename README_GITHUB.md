@@ -9,7 +9,7 @@ A comprehensive **real-time network traffic analysis tool** with intelligent ano
 
 ## 🌐 **Live Demo**
 
-**Try it online:** [https://yourusername.github.io/network-packet-sniffer](https://yourusername.github.io/network-packet-sniffer)
+**Try it online:** (https://syed1coder.github.io/WEB-packet-sniffer/)
 
 > The web version is a simulation for demonstration and educational purposes. For real packet capture, use the Python version below.
 
@@ -446,8 +446,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Network Security Research Project**
 
-- GitHub: [@yourusername](https://github.com/yourusername)
-- Project Link: [https://github.com/yourusername/network-packet-sniffer](https://github.com/yourusername/network-packet-sniffer)
+- GitHub: [@syed1coder]https://syed1coder.github.io/
+- Project Link:https://syed1coder.github.io/WEB-packet-sniffer/
 
 ---
 
@@ -474,8 +474,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 If you encounter issues or have questions:
 
 1. Check the [Troubleshooting](#-troubleshooting) section
-2. Search [existing issues](https://github.com/yourusername/network-packet-sniffer/issues)
-3. Open a [new issue](https://github.com/yourusername/network-packet-sniffer/issues/new) with details
+2. Search [existing issues]https://syed1coder.github.io/WEB-packet-sniffer/
+3. Open a [new issue]https://syed1coder.github.io/WEB-packet-sniffer/with details
 
 ---
 
