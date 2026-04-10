@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Packet Sniffer - Real-time Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-network-wired"></i>
+                    <h1>Network Packet Sniffer</h1>
+                </div>
+                <p class="subtitle">Real-time Traffic Analysis & Anomaly Detection</p>
+            </div>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">
+                    <i class="fas fa-play"></i> Start Capture
+                </button>
+                <button id="stopBtn" class="btn btn-danger" disabled>
+                    <i class="fas fa-stop"></i> Stop Capture
+                </button>
+                <button id="clearBtn" class="btn btn-secondary">
+                    <i class="fas fa-trash"></i> Clear Logs
+                </button>
+                <button id="exportBtn" class="btn btn-success">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+            </div>
+            <div class="settings">
+                <label>
+                    <input type="checkbox" id="autoScroll" checked> Auto-scroll
+                </label>
+                <label>
+                    Speed: <input type="range" id="speedControl" min="1" max="10" value="5">
+                    <span id="speedValue">5x</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Statistics Dashboard -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon tcp">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalPackets">0</h3>
+                    <p>Total Packets</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon tcp">
+                    <i class="fas fa-network-wired"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="tcpCount">0</h3>
+                    <p>TCP Packets</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon udp">
+                    <i class="fas fa-broadcast-tower"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="udpCount">0</h3>
+                    <p>UDP Packets</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icmp">
+                    <i class="fas fa-radar"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="icmpCount">0</h3>
+                    <p>ICMP Packets</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon anomaly">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="anomalyCount">0</h3>
+                    <p>Anomalies</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon rate">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="packetRate">0</h3>
+                    <p>Packets/sec</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="graph">
+                <i class="fas fa-chart-line"></i> Live Graph
+            </button>
+            <button class="tab-btn" data-tab="packets">
+                <i class="fas fa-list"></i> Packet Log
+            </button>
+            <button class="tab-btn" data-tab="alerts">
+                <i class="fas fa-bell"></i> Alerts
+            </button>
+            <button class="tab-btn" data-tab="analytics">
+                <i class="fas fa-chart-pie"></i> Analytics
+            </button>
+            <button class="tab-btn" data-tab="about">
+                <i class="fas fa-info-circle"></i> About
+            </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- Live Graph Tab -->
+            <div id="graph" class="tab-panel active">
+                <div class="graph-container">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Packet Log Tab -->
+            <div id="packets" class="tab-panel">
+                <div class="log-container" id="packetLog">
+                    <div class="log-header">
+                        <span>Time</span>
+                        <span>Source</span>
+                        <span>Destination</span>
+                        <span>Protocol</span>
+                        <span>Length</span>
+                    </div>
+                    <div id="packetList" class="log-list"></div>
+                </div>
+            </div>
+
+            <!-- Alerts Tab -->
+            <div id="alerts" class="tab-panel">
+                <div class="alerts-container" id="alertsList">
+                    <div class="alert-placeholder">
+                        <i class="fas fa-shield-alt"></i>
+                        <p>No anomalies detected yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics" class="tab-panel">
+                <div class="analytics-grid">
+                    <div class="chart-card">
+                        <h3>Protocol Distribution</h3>
+                        <canvas id="protocolChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Top Source IPs</h3>
+                        <canvas id="sourceChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Top Destination Ports</h3>
+                        <canvas id="portChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Traffic Over Time</h3>
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Tab -->
+            <div id="about" class="tab-panel">
+                <div class="about-content">
+                    <h2>Network Packet Sniffer with Anomaly Detection</h2>
+                    <p class="intro">
+                        A real-time network traffic analysis tool with intelligent anomaly detection capabilities.
+                        This web-based simulation demonstrates packet capture, analysis, and threat detection in action.
+                    </p>
+
+                    <div class="features-grid">
+                        <div class="feature">
+                            <i class="fas fa-network-wired"></i>
+                            <h3>Packet Capture</h3>
+                            <p>Real-time simulation of TCP, UDP, and ICMP packet capture</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Anomaly Detection</h3>
+                            <p>Detects port scanning and packet flooding attacks</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Live Visualization</h3>
+                            <p>Interactive charts and real-time traffic graphs</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-database"></i>
+                            <h3>Data Logging</h3>
+                            <p>Comprehensive logging with export capabilities</p>
+                        </div>
+                    </div>
+
+                    <h3>Anomaly Detection Algorithms</h3>
+                    <div class="algorithm-info">
+                        <div class="algorithm">
+                            <h4><i class="fas fa-search"></i> Port Scan Detection</h4>
+                            <p><strong>Trigger:</strong> 10+ unique destination ports from same source IP</p>
+                            <p><strong>Severity:</strong> HIGH</p>
+                            <p><strong>Indicates:</strong> Reconnaissance activity, attacker probing for open services</p>
+                        </div>
+                        <div class="algorithm">
+                            <h4><i class="fas fa-tidal-wave"></i> Packet Flooding Detection</h4>
+                            <p><strong>Trigger:</strong> 100+ packets in 10 seconds from same source IP</p>
+                            <p><strong>Severity:</strong> CRITICAL</p>
+                            <p><strong>Indicates:</strong> DDoS attack attempt, resource exhaustion</p>
+                        </div>
+                    </div>
+
+                    <h3>Technologies Used</h3>
+                    <ul class="tech-list">
+                        <li><i class="fab fa-html5"></i> HTML5 / CSS3</li>
+                        <li><i class="fab fa-js"></i> JavaScript (ES6+)</li>
+                        <li><i class="fas fa-chart-bar"></i> Chart.js for visualization</li>
+                        <li><i class="fab fa-python"></i> Python (for offline version)</li>
+                        <li><i class="fas fa-database"></i> SQLite (for offline version)</li>
+                    </ul>
+
+                    <div class="github-section">
+                        <h3>Get the Full Project</h3>
+                        <p>Download the complete Python implementation with CLI, GUI, database logging, and email alerts.</p>
+                        <a href="https://github.com/yourusername/network-packet-sniffer" class="btn btn-primary" target="_blank">
+                            <i class="fab fa-github"></i> View on GitHub
+                        </a>
+                    </div>
+
+                    <div class="disclaimer">
+                        <h4><i class="fas fa-exclamation-circle"></i> Disclaimer</h4>
+                        <p>This is an educational tool for learning network security concepts. This web version is a simulation for demonstration purposes. The Python version can capture real network traffic but should only be used on networks you own or have permission to monitor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Network Packet Sniffer | Educational Project | 
+                <a href="https://github.com/yourusername/network-packet-sniffer" target="_blank">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
